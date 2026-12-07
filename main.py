@@ -201,7 +201,7 @@ while running:
                 else:
                     timeString = ""
                 if (seconds < 10):
-                    secondsString = "0" + str(seconds)
+                    secondString = "0" + str(seconds)
                 else:
                     secondString = str(seconds)
                 timeString += str(minutes) + ":" + secondString
