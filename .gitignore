@@ -130,3 +130,6 @@ dmypy.json
 
 # settings
 .vscode/settings.json
+
+# Shipshape working files
+.shipshape/
