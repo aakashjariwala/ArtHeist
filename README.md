@@ -1,76 +1,111 @@
 <div align="center">
 
-<img src="AHLogo.png" alt="ArtHeist logo" width="120">
+<img src="AHLogo.png" alt="ArtHeist logo" width="110">
 
 # ArtHeist
 
-**A 2D platformer where a ninja sneaks through three levels of a museum, dodging guards to steal a painting from each. Built by a team of four in one weekend at DemonHacks 2020, in Python and Pygame.**
+**A 2D platformer where a ninja sneaks through three levels of a museum and steals a painting from each. Four of us built it in one weekend at DemonHacks 2020.**
 
 [Play it](#play-it) · [How it works](#how-it-works) · [Team](#team)
 
-![Python](https://img.shields.io/badge/Python_3-3776AB?logo=python&logoColor=white)
-![Pygame](https://img.shields.io/badge/Pygame-2-1a7f37)
+![Python 3](https://img.shields.io/badge/Python_3-3776AB?logo=python&logoColor=white)
+![Pygame 2](https://img.shields.io/badge/Pygame-2-1a7f37)
 ![DemonHacks 2020](https://img.shields.io/badge/DemonHacks-2020-8b5cf6)
 
-<img src="docs/readme/hero.jpg" alt="Level three: a museum hall with floating platforms, three guards on patrol and the painting on the top right ledge" width="100%">
+<img src="docs/readme/hero.png" alt="Level one: a green ninja jumps over a guard on a city street at night, with a painting on the ledge ahead" width="100%">
 
 </div>
 
-## What it is
+## Why
 
-You play a ninja breaking into a museum. Each level has one painting to grab, a few platforms to climb to reach it, and guards who pace back and forth. Touch a guard and you're sent back to the start, and the attempt counter goes up. Grab all three paintings and the game shows your time.
-
-- **Three levels:** the street outside at night, the museum entrance, and a main hall with three guards.
-- **Platforming:** gravity, jumping, and collision with every side of a platform, so you can land on one, bump your head under it or get stopped by its edge.
-- **Score:** paintings stolen and attempts, always on screen, plus a finish time on the last screen.
-- **Menu, tutorial, credits and a ninja picker** with five colors.
-
-<p align="center">
-  <img src="docs/readme/night.jpg" alt="Level one: the street at night, with a guard by a food cart and the painting on a rooftop ledge" width="49%">
-  <img src="docs/readme/museum.jpg" alt="Level two: the museum entrance, with stepping platforms up to a guard on a long ledge" width="49%">
-</p>
+The hackathon's theme was art, so we made a game about stealing it. We drew the ninjas, the guards and the menu by hand on a tablet. Only the level backgrounds aren't ours.
 
 ## Demo
 
-<img src="docs/readme/demo.gif" alt="Gameplay at 3x speed: clearing the night level, the museum entrance and the main hall, ending on the Congrats screen" width="100%">
+<picture>
+  <source type="image/avif" srcset="docs/readme/demo.avif">
+  <img src="docs/readme/demo.webp" alt="A full playthrough: the ninja walks into a guard and starts over, then jumps past the guards on all three levels, takes each painting and reaches the Congrats screen" width="100%">
+</picture>
 
-<sub>Cut from the team's own gameplay recording (<code>Gameplay.mkv</code>), sped up 3x.</sub>
+<sub>The real game, played by a script that found the key presses for each level. Our own recording from the hackathon is in <a href="Gameplay.mkv"><code>Gameplay.mkv</code></a>.</sub>
+
+## What's in it
+
+**Three levels.** A street at night, the museum entrance, then a hall with three guards and ten platforms. One painting to take in each.
+
+<img src="docs/readme/feature-level.png" alt="Level three: the ninja jumps toward a ledge with a painting and a guard. Labels: 'Grab this to finish the level' and 'Guards pace back and forth'" width="100%">
+
+**One touch and you're back at the start.** The screen counts paintings stolen and attempts, and the last screen shows your time.
+
+**Pick your ninja.** Five colors, plus a tutorial and credits, all from a paint palette menu.
+
+<p align="center">
+  <img src="docs/readme/picker.png" alt="The ninja picker: red, light blue, green, pink and blue ninjas on a picture frame" width="55%">
+</p>
 
 ## Play it
 
-Needs Python 3 and Pygame.
+You need Python 3.6 to 3.13. The version of Pygame it uses has no ready-made build for 3.14.
 
 ```bash
-pip install pygame
-python main.py
+git clone https://github.com/aakashjariwala/ArtHeist.git
+cd ArtHeist
+python3 -m pip install -r requirements.txt
+python3 main.py
 ```
+
+Click **Play!** to start. No accounts or setup.
 
 | Key | Does |
 |---|---|
 | Left / Right arrows | Move |
 | Space | Jump |
 
-Click **Play!** on the menu to start. **Customization** lets you pick the ninja's color first.
-
-<img src="docs/readme/menu.png" alt="The main menu: a paint palette with Play, Tutorial, Customization and Credits" width="60%">
+To get back to the menu from the tutorial or credits, close that window. In the ninja picker, click a ninja.
 
 ## How it works
 
-The game is one Pygame loop in `main.py`, with a class per kind of thing on screen.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/architecture-dark.svg">
+  <img src="docs/readme/architecture-light.svg" alt="How the parts connect: the game loop in main.py runs the menu screens, the ninja, the level and the guards. The ninja lands on and bumps into the level's platforms. Touching a guard sends the ninja back and adds an attempt; taking the painting adds to the score and opens the next level.">
+</picture>
+
+There's one loop in `main.py` and a class for each kind of thing on screen. The platforms you see are part of the background picture. What you stand on is an invisible box lined up with it:
+
+<img src="docs/readme/feature-boxes.png" alt="Level two with the game's collision boxes drawn in: blue on platforms, green on the ninja, red on the guard. Labels: 'Boxes touch: start over' and 'Platforms are invisible boxes'" width="100%">
 
 | File | What it does |
 |---|---|
-| `main.py` | Builds the three levels (background, platforms, painting, guards), then runs the loop: menu, then whichever level the ninja is on, then the Congrats screen. |
-| `player.py` | The ninja: arrow-key movement, jump and gravity, and collision against each platform's top, bottom and sides. |
-| `enemy.py` | Guards that patrol between two x-positions at their own speed. Touching one resets the ninja and adds an attempt. |
-| `level.py` | A level's background, ground height, platforms and painting. Platforms are invisible hitboxes lined up with the artwork. |
-| `painting.py`, `score.py` | The painting you grab to finish a level, and the on-screen counters. |
-| `menu.py`, `instructions.py`, `customization.py`, `credits.py` | The menu screens. |
+| `main.py` | Places every platform, painting and guard, then runs the loop: menu, levels, Congrats screen |
+| `player.py` | The ninja: arrow keys, jump, gravity, and hitting a platform's top, bottom or sides |
+| `enemy.py` | Guards that walk between two points, each at its own speed |
+| `level.py`, `painting.py` | A level's background, ground and platforms, and the painting that ends it |
+| `score.py` | Paintings stolen and attempts |
+| `menu.py`, `instructions.py`, `customization.py`, `credits.py` | The menu screens |
 
-The ninjas, guards, menu and logo were drawn by the team during the hackathon.
+## What was hard
+
+- **Collisions.** Landing on a platform, bumping your head on it and being stopped by its side are three different checks, and they can all be true near a corner. The commits show three of us on it from about 7 to 11 that Saturday night.
+- **Four people, one game.** We split the work into art, movement, menus and how things touch, then merged. When something blocked us, we put the code on one screen and walked through it as a group.
+- **Making it beatable.** We asked someone who hadn't worked on it to play, and fixed what they ran into.
+
+## Limits and what we'd do next
+
+It's a finished hackathon project, and the game code is as we left it apart from one crash fix on the last screen.
+
+- The loop has no speed limit, so the game runs faster on a faster computer.
+- There's no restart: after the Congrats screen, close the window and run it again.
+- It has no automated tests.
+
+Our list at the end of the weekend: more levels, smoother gravity, a star rating from time and attempts, walking animations, and two players.
 
 ## Team
 
-Built at DemonHacks 2020 by [Gideon Thomas](https://github.com/gthomas31), [Ramiz Arif](https://github.com/ramizarif), Sujal Timilsina and Aakash Jariwala. The original repo is [gthomas31/ArtHeist](https://github.com/gthomas31/ArtHeist).
+Built at DemonHacks 2020 by four students. Who did what, from the commit history:
 
-I wrote the player and guard classes (movement, gravity, collision) and set up the levels in `main.py`.
+- **[Gideon Thomas](https://github.com/gthomas31):** the level system, all three finished levels, final collisions, paintings, score and timer.
+- **[Aakash Jariwala](https://github.com/aakashjariwala):** the first game loop, and the first version of the ninja and guards: movement, gravity and platform collisions.
+- **[Ramiz Arif](https://github.com/ramizarif):** menu, tutorial, ninja picker and the first hitboxes.
+- **Sujal Timilsina:** part of the team at the hackathon.
+
+This is my fork. The original is [gthomas31/ArtHeist](https://github.com/gthomas31/ArtHeist), and I've since added this README and the crash fix.

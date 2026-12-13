@@ -1,0 +1,8 @@
+flowchart LR
+  L[main.py<br/>game loop] --> M[Menu, tutorial,<br/>ninja picker, credits]
+  L --> N[Ninja<br/>keys, jump, gravity]
+  L --> G[Guards<br/>patrol]
+  N <-->|land, bump, stop| V[Level<br/>platforms, painting]
+  G -->|touch: start over| N
+  V -->|painting taken:<br/>next level| S[Score]
+  G -->|touch: one more attempt| S
